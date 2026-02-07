@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Quản lý đội bóng</title>
+</head>
+<body>
+<script>
+    let players = [];
+    function pushPlayer(name, position) {
+        players.push(name + "-" + position);
+    }
+    function printTeamRoster() {
+        console.log("\n--- DANH SÁCH ĐỘI BÓNG ---");
+        for (let i = 0; i < players.length; i++) {
+            let parts = players[i].split("-");
+            console.log(
+                (i + 1) + ". Mã: " + parts[0] +
+                " | Tên: " + parts[1] +
+                " | Vị trí: " + parts[2]
+            );
+        }
+    }
+    let n = parseInt(prompt("Có bao nhiêu cầu thủ cần nhập vào đội bóng?"));
+    for (let i = 0; i < n; i++) {
+        console.log(`\nNhập cầu thủ ${i + 1}:`);
+        let id;
+        while (true) {
+            id = prompt("Nhập mã cầu thủ:");
+            let isDuplicate = false;
+            for (let j = 0; j < players.length; j++) {
+                let existingId = players[j].split("-")[0];
+                if (existingId === id) {
+                    isDuplicate = true;
+                    break;
+                }
+            }
+            if (!isDuplicate) break;
+            alert("Mã cầu thủ đã tồn tại, nhập lại!");
+        }
+        let name;
+        while (true) {
+            name = prompt("Nhập tên cầu thủ:");
+            if (name && name.trim() !== "") break;
+            alert("Tên cầu thủ không được để trống!");
+        }
+        let posNumber = parseInt(prompt("Vị trí (1: Thủ môn 2: Hậu vệ 3: Tiền vệ 4: Tiền đạo):"));
+        let position;
+        if (posNumber === 1) position = "Thủ môn";
+        else if (posNumber === 2) position = "Hậu vệ";
+        else if (posNumber === 3) position = "Tiền vệ";
+        else if (posNumber === 4) position = "Tiền đạo";
+        players.push(id + "-" + name + "-" + position);
+    }
+    printTeamRoster();
+</script>
+</body>
+</html>
